@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="relative min-h-screen text-neutral-900">
+  <div class="relative flex min-h-screen flex-col text-neutral-900">
     <!-- Ambient background -->
     <div class="ambient-bg" aria-hidden="true">
       <div class="ambient-orb -top-32 left-[10%] h-[420px] w-[420px] bg-indigo-200/60" />
@@ -154,12 +154,12 @@ onBeforeUnmount(() => {
       <div class="ambient-orb top-[40%] left-[45%] h-[300px] w-[300px] bg-rose-100/50" style="animation-delay: -14s" />
     </div>
 
-    <div class="relative z-10">
+    <div class="relative z-10 flex flex-1 flex-col">
       <AppHeader ref="headerRef" v-model="searchQuery" @create="openCreateModal" />
 
-      <main class="mx-auto max-w-6xl px-4 pt-10 pb-24 sm:px-6 lg:px-8">
+      <main class="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-8 sm:px-6 lg:px-8">
         <!-- Hero -->
-        <section class="mb-10">
+        <section class="mb-8">
           <p class="animate-fade-up text-xs font-medium tracking-[0.14em] text-neutral-400 uppercase" style="--d: 0">
             {{ todayLabel }}
           </p>
@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
           </p>
 
           <!-- Stats -->
-          <div class="animate-fade-up mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-black/[0.06] bg-white/60 backdrop-blur-sm sm:grid-cols-4" style="--d: 3">
+          <div class="animate-fade-up mt-6 grid grid-cols-2 overflow-hidden rounded-2xl border border-black/[0.06] bg-white/60 backdrop-blur-sm sm:grid-cols-4" style="--d: 3">
             <div
               v-for="(stat, i) in stats"
               :key="stat.label"
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
         </section>
 
         <!-- Toolbar -->
-        <div class="animate-fade-up mb-5 flex flex-wrap items-center justify-between gap-3" style="--d: 4">
+        <div class="animate-fade-up mb-4 flex flex-wrap items-center justify-between gap-3" style="--d: 4">
           <div class="flex items-center gap-2.5">
             <h2 class="text-sm font-semibold text-neutral-800">All notes</h2>
             <span class="rounded-full bg-neutral-900/[0.04] px-2.5 py-0.5 text-xs font-medium text-neutral-500 tabular-nums">
@@ -292,7 +292,7 @@ onBeforeUnmount(() => {
         </TransitionGroup>
       </main>
 
-      <footer class="pb-10 text-center text-xs text-neutral-400">
+      <footer class="pb-6 text-center text-xs text-neutral-400">
         Folio Notes · Vue 3 · Express · SQLite
       </footer>
     </div>
