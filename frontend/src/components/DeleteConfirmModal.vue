@@ -46,18 +46,18 @@ onBeforeUnmount(() => {
     <Transition name="modal">
       <div
         v-if="open"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/40 p-4 backdrop-blur-xs"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/30 p-4 backdrop-blur-md"
         @click.self="!deleting && emit('close')"
         role="alertdialog"
         aria-modal="true"
         aria-label="Confirm note deletion"
       >
         <div
-          class="modal-panel w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-2xl"
+          class="modal-panel w-full max-w-md rounded-3xl border border-black/[0.06] bg-white/95 p-6 shadow-[0_40px_80px_-24px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <div class="flex items-start gap-3.5">
             <div
-              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600 ring-8 ring-red-50/50"
             >
               <AlertTriangle class="h-5 w-5" />
             </div>

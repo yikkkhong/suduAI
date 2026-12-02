@@ -124,14 +124,14 @@ function handleBackdropClick() {
     <Transition name="modal">
       <div
         v-if="open"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/40 p-4 backdrop-blur-xs"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/30 p-4 backdrop-blur-md"
         @click.self="handleBackdropClick"
         role="dialog"
         aria-modal="true"
         :aria-label="isEditMode ? 'Edit note' : 'Create new note'"
       >
         <div
-          class="modal-panel w-full max-w-xl overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl"
+          class="modal-panel w-full max-w-2xl overflow-hidden rounded-3xl border border-black/[0.06] bg-white/95 shadow-[0_40px_80px_-24px_rgba(0,0,0,0.35)] backdrop-blur-xl"
         >
           <div class="flex items-center justify-between border-b border-neutral-100 px-6 py-4">
             <div>
@@ -244,7 +244,7 @@ function handleBackdropClick() {
                 <button
                   type="submit"
                   :disabled="submitting"
-                  class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-xs transition-all hover:bg-neutral-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-px hover:bg-neutral-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   <Loader2 v-if="submitting" class="h-4 w-4 animate-spin" />
                   <span>{{ isEditMode ? 'Save Changes' : 'Create Note' }}</span>

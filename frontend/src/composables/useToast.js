@@ -8,7 +8,7 @@ let nextId = 1;
  */
 function addToast({ message, type = 'success', duration = 3500 }) {
   const id = nextId++;
-  toasts.value.push({ id, message, type });
+  toasts.value.push({ id, message, type, duration });
 
   if (duration > 0) {
     setTimeout(() => {
@@ -31,8 +31,8 @@ export function useToast() {
     toasts,
     addToast,
     dismissToast,
-    success: (message, duration) => addToast({ message, type: 'success', duration }),
+    success: (message, duration = 3500) => addToast({ message, type: 'success', duration }),
     error: (message, duration = 4500) => addToast({ message, type: 'error', duration }),
-    info: (message, duration) => addToast({ message, type: 'info', duration }),
+    info: (message, duration = 3500) => addToast({ message, type: 'info', duration }),
   };
 }

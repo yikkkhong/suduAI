@@ -1,81 +1,171 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv11', 'ss01';
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: rgba(163, 163, 163, 0.35);
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(115, 115, 115, 0.55);
-  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background-color: rgba(163, 163, 163, 0.35); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background-color: rgba(115, 115, 115, 0.55); }
 }
 
-/* Modal overlay and dialog transitions */
-.modal-enter-active,
-.modal-leave-active {
-  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+/* ---------- Ambient background ---------- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #fafaf9;
 }
 
-.modal-enter-from,
-.modal-leave-to {
+.ambient-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: orb-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, 30px, 0) scale(1.08); }
+  100% { transform: translate3d(-30px, 10px, 0) scale(0.95); }
+}
+
+/* ---------- Entrance animations ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
   opacity: 0;
+  animation: fade-up 520ms var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--d, 0) * 50ms);
 }
+
+/* ---------- Shimmer skeleton ---------- */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #f1f1f0;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* ---------- Note card spotlight ---------- */
+.note-card {
+  --mx: 50%;
+  --my: 50%;
+}
+
+.note-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 45%
+  );
+}
+
+.note-card:hover::before { opacity: 1; }
+
+/* ---------- Gradient text ---------- */
+.text-gradient {
+  background: linear-gradient(120deg, #171717 0%, #525252 50%, #171717 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-sheen 8s linear infinite;
+}
+
+@keyframes text-sheen {
+  to { background-position: 200% center; }
+}
+
+/* ---------- Modal ---------- */
+.modal-enter-active,
+.modal-leave-active { transition: opacity 260ms var(--ease-out-expo); }
+.modal-enter-from,
+.modal-leave-to { opacity: 0; }
 
 .modal-enter-active .modal-panel,
 .modal-leave-active .modal-panel {
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+  transition: transform 340ms var(--ease-out-expo), opacity 260ms ease, filter 260ms ease;
 }
-
 .modal-enter-from .modal-panel,
 .modal-leave-to .modal-panel {
   opacity: 0;
-  transform: scale(0.96) translateY(8px);
+  filter: blur(6px);
+  transform: scale(0.95) translateY(12px);
 }
 
-/* Note card grid transitions */
-.card-list-enter-active,
-.card-list-leave-active {
-  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* ---------- Card grid ---------- */
+.card-list-enter-active { transition: all 520ms var(--ease-out-expo); transition-delay: calc(var(--d, 0) * 45ms); }
+.card-list-leave-active { transition: all 300ms var(--ease-out-expo); }
+.card-list-enter-from { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(4px); }
+.card-list-leave-to { opacity: 0; transform: scale(0.92); filter: blur(4px); }
+.card-list-move { transition: transform 480ms var(--ease-out-expo); }
 
-.card-list-enter-from,
-.card-list-leave-to {
-  opacity: 0;
-  transform: translateY(10px) scale(0.98);
-}
-
-.card-list-move {
-  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Toast notifications */
+/* ---------- Toasts ---------- */
 .toast-enter-active,
-.toast-leave-active {
-  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+.toast-leave-active { transition: all 380ms var(--ease-out-expo); }
+.toast-enter-from { opacity: 0; transform: translateY(16px) scale(0.94); }
+.toast-leave-to { opacity: 0; transform: translateX(32px) scale(0.96); }
+.toast-move { transition: transform 380ms var(--ease-out-expo); }
+
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }
 
-.toast-enter-from {
-  opacity: 0;
-  transform: translateY(12px) scale(0.96);
-}
+/* ---------- Fade swap ---------- */
+.fade-enter-active, .fade-leave-active { transition: opacity 220ms ease, transform 220ms ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; transform: translateY(4px); }
 
-.toast-leave-to {
-  opacity: 0;
-  transform: translateX(24px) scale(0.96);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }
