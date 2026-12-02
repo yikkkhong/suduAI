@@ -1,4 +1,4 @@
-const REQUEST_TIMEOUT_MS = 10000;
+const REQUEST_TIMEOUT_MS = 65000; // Render free tier cold starts can take up to ~60s
 
 /**
  * Structured API error preserving HTTP status and field-level validation details.
@@ -61,7 +61,9 @@ async function request(url, options = {}) {
       throw err;
     }
     if (err?.name === 'AbortError') {
-      throw new ApiError('Request timed out. Please check your connection and try again.');
+      throw new ApiError(
+        'The server took too long to respond. It may still be waking up — please try again in a moment.'
+      );
     }
     throw new ApiError(
       'Unable to reach the server. Verify the backend is running and try again.'

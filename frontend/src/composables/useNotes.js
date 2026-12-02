@@ -1,6 +1,8 @@
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { notesApi } from '../api/notesApi.js';
 import { useToast } from './useToast.js';
+
+const SLOW_LOAD_HINT_DELAY_MS = 3000;
 
 /**
  * Composable managing note state, search/sort filtering, and CRUD API mutations.
@@ -8,6 +10,7 @@ import { useToast } from './useToast.js';
 export function useNotes() {
   const notes = ref([]);
   const loading = ref(false);
+  const slowLoading = ref(false);
   const submitting = ref(false);
   const deletingId = ref(null);
   const error = ref('');
@@ -42,9 +45,25 @@ export function useNotes() {
     return list;
   });
 
+  let slowTimer = null;
+
+  function clearSlowTimer() {
+    if (slowTimer !== null) {
+      clearTimeout(slowTimer);
+      slowTimer = null;
+    }
+    slowLoading.value = false;
+  }
+
+  onBeforeUnmount(clearSlowTimer);
+
   async function fetchNotes() {
     loading.value = true;
     error.value = '';
+    clearSlowTimer();
+    slowTimer = setTimeout(() => {
+      slowLoading.value = true;
+    }, SLOW_LOAD_HINT_DELAY_MS);
     try {
       const response = await notesApi.getAll();
       notes.value = Array.isArray(response?.data) ? response.data : [];
@@ -52,6 +71,7 @@ export function useNotes() {
       error.value = err.message || 'Failed to load notes.';
       toast.error(error.value);
     } finally {
+      clearSlowTimer();
       loading.value = false;
     }
   }
@@ -114,6 +134,7 @@ export function useNotes() {
     notes,
     filteredNotes,
     loading,
+    slowLoading,
     submitting,
     deletingId,
     error,

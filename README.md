@@ -235,7 +235,7 @@ AI coding tools were used as an accelerator for scaffolding and boilerplate, whi
    The AI generated `const API = import.meta.env.VITE_API_URL + '/api/notes'` (which evaluates to `'undefined/api/notes'` when unset) without request timeouts, and a modal that closed immediately on submit before awaiting the API response and had no `Escape` key or double-submit guard.
 3. **How it was modified/verified:**
    - Implemented `resolveNotesBaseUrl()` in `frontend/src/api/notesApi.js` to handle unset `VITE_API_URL` (falling back to relative `/api/notes` for Vite dev proxy and Docker Nginx reverse proxy), trailing slashes, or values ending in `/api`.
-   - Wrapped `fetch` with `AbortController` (10s timeout) and a typed `ApiError` class preserving `status` and field `details`.
+   - Wrapped `fetch` with `AbortController` (65s timeout, to accommodate Render free-tier cold starts) and a typed `ApiError` class preserving `status` and field `details`.
    - Updated `NoteEditorModal.vue` to keep the modal open until `createNote`/`updateNote` resolves (passing an `onServerError` callback to render server validation errors inline), lock backdrop/`Escape` dismissal while `submitting` is true, and support `Ctrl/Cmd + Enter` submission.
    - Verified production bundling with `npm run build` and end-to-end CRUD flows in a live browser against the Express + SQLite backend.
 4. **Why those changes were made:**

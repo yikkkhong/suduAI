@@ -15,6 +15,7 @@ const {
   notes,
   filteredNotes,
   loading,
+  slowLoading,
   submitting,
   deletingId,
   error,
@@ -247,6 +248,21 @@ onBeforeUnmount(() => {
         </Transition>
 
         <!-- Content -->
+        <Transition name="fade">
+          <div
+            v-if="slowLoading && loading"
+            role="status"
+            aria-live="polite"
+            class="mx-auto -mt-1 mb-5 flex w-fit max-w-full items-center gap-2.5 rounded-full border border-black/[0.06] bg-white/80 px-4 py-2 text-xs font-medium text-neutral-500 shadow-[0_1px_2px_rgba(0,0,0,0.04)] backdrop-blur-sm"
+          >
+            <span class="relative flex h-2 w-2 shrink-0">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-60" />
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
+            </span>
+            <span>Waking up the free-tier API server — first load may take up to 60 seconds...</span>
+          </div>
+        </Transition>
+
         <NoteSkeletonGrid v-if="loading && notes.length === 0" />
 
         <EmptyState v-else-if="!loading && notes.length === 0" mode="empty" @create="openCreateModal" />
